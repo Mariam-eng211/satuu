@@ -1,0 +1,12 @@
+{
+  "name": "Satuu",
+  "image": "mcr.microsoft.com/devcontainers/python:3.12",
+  "postCreateCommand": "pip install -r requirements.txt; cp -n .env.example .env",
+  "forwardPorts": [8501],
+  "portsAttributes": {
+    "8501": { "label": "Satuu", "onAutoForward": "openBrowser" }
+  },
+  "customizations": {
+    "vscode": { "extensions": ["ms-python.python"] }
+  }
+}

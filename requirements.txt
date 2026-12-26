@@ -1,0 +1,7 @@
+anthropic>=2.25,<3
+streamlit>=1.50
+rembg[cpu]>=2.0.60
+pillow>=10.0
+numpy>=1.26
+python-dotenv>=1.0
+pytest>=8.0
