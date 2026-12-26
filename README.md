@@ -90,7 +90,7 @@ Deploy free on [Streamlit Community Cloud](https://share.streamlit.io): main fil
 pytest -q
 ```
 
-17 tests cover the rule checks, scoring, photo quality, the studio shot, pricing, and the full write-check-fix pipeline with a fake Claude client (no API cost).
+19 tests cover the rule checks, scoring, photo quality, the studio shot, pricing, and the full write-check-fix pipeline and API error messages with a fake Claude client (no API cost).
 
 ## Files
 

@@ -84,3 +84,25 @@ def test_unusable_answer_raises(fake_claude):
     fake_claude([FACTS], stop_reason="refusal")
     with pytest.raises(ai.AIError):
         asyncio.run(ai.analyze_product(b"img", "image/png"))
+
+
+def test_bad_api_key_gives_plain_message(fake_claude):
+    import anthropic
+    import httpx2 as httpx
+
+    messages = fake_claude([])
+    request = httpx.Request("POST", "https://api.anthropic.com/v1/messages")
+
+    async def reject(**kwargs):
+        raise anthropic.AuthenticationError("invalid x-api-key", response=httpx.Response(401, request=request), body=None)
+
+    messages.create = reject
+    with pytest.raises(ai.AIError, match="did not accept the API key"):
+        asyncio.run(ai.analyze_product(b"img", "image/png"))
+
+
+def test_key_whitespace_and_quotes_are_removed(monkeypatch):
+    monkeypatch.setenv("ANTHROPIC_API_KEY", '  "sk-test-123"\n')
+    monkeypatch.setattr(ai, "_client", None)
+    assert ai.client().api_key == "sk-test-123"
+    monkeypatch.setattr(ai, "_client", None)

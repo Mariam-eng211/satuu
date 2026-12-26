@@ -114,7 +114,8 @@ _client: anthropic.AsyncAnthropic | None = None
 def client() -> anthropic.AsyncAnthropic:
     global _client
     if _client is None:
-        _client = anthropic.AsyncAnthropic(timeout=TIMEOUT, max_retries=2)
+        key = os.getenv("ANTHROPIC_API_KEY", "").strip().strip('"').strip("'")
+        _client = anthropic.AsyncAnthropic(api_key=key, timeout=TIMEOUT, max_retries=2)
     return _client
 
 
@@ -122,7 +123,36 @@ class AIError(RuntimeError):
     pass
 
 
+def _friendly(e: anthropic.APIError) -> str:
+    """Plain-language message for API errors, so the app never shows a raw traceback."""
+    text = str(e).lower()
+    if isinstance(e, anthropic.AuthenticationError):
+        return ("Claude did not accept the API key. Check ANTHROPIC_API_KEY: copy it again from "
+                "platform.claude.com (Settings > API keys), with no spaces, and make sure the key is active.")
+    if isinstance(e, anthropic.PermissionDeniedError):
+        return "This API key is not allowed to use this model. Try another key or set CLAUDE_MODEL."
+    if isinstance(e, anthropic.NotFoundError):
+        return f"Model {MODEL} is not available for this API key. Set CLAUDE_MODEL to another model."
+    if isinstance(e, anthropic.RateLimitError):
+        return "Too many requests right now. Wait a minute and try again."
+    if isinstance(e, anthropic.BadRequestError) and ("credit" in text or "billing" in text):
+        return "The API account has no credit left. Add credit at platform.claude.com (Settings > Billing)."
+    if isinstance(e, (anthropic.APIConnectionError, anthropic.APITimeoutError)):
+        return "Could not reach Claude. Check the internet connection and try again."
+    if isinstance(e, anthropic.InternalServerError):
+        return "Claude is busy or having a problem. Try again in a minute."
+    return f"Claude returned an error ({type(e).__name__}). Please try again."
+
+
 async def _ask(system: str, content: list, schema: dict) -> dict:
+    try:
+        return await _call(system, content, schema)
+    except anthropic.APIError as e:
+        log.warning("Claude API error: %s", e)
+        raise AIError(_friendly(e)) from e
+
+
+async def _call(system: str, content: list, schema: dict) -> dict:
     response = await client().beta.messages.create(
         model=MODEL,
         max_tokens=16000,

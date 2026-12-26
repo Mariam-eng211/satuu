@@ -17,7 +17,7 @@ load_dotenv()
 for key in ("ANTHROPIC_API_KEY", "CLAUDE_MODEL", "CLAUDE_EFFORT"):
     try:
         if key in st.secrets and not os.getenv(key):
-            os.environ[key] = st.secrets[key]
+            os.environ[key] = str(st.secrets[key]).strip()
     except Exception:  # no secrets file locally
         pass
 
