@@ -1,0 +1,45 @@
+/* The worked example shown on first open. Photo: Rachel Michetti, CC0. The seller notes and prices are made up. */
+window.EXAMPLE = {
+  form: { notes: "Small porcelain espresso cup with saucer, dark red outside and white inside. New. I have 12 sets.",
+    original: "cute cup\nnice cup for sale, best quality!!", prices: "18, 22, 24.5, 30, 26", brand: "",
+    markets: ["etsy", "amazon"], langs: ["English", "Spanish"] },
+  facts: {
+    product_name: "Red porcelain espresso cup and saucer", category: "Kitchen and dining, coffee cups",
+    attributes: [
+      { name: "Material", value: "porcelain", source: "seller_notes" },
+      { name: "Color", value: "dark red outside, white inside", source: "photo" },
+      { name: "Finish", value: "glossy", source: "photo" },
+      { name: "Handle", value: "one small rounded handle", source: "photo" },
+      { name: "Set", value: "cup with matching saucer", source: "seller_notes" },
+      { name: "Condition", value: "new", source: "seller_notes" }],
+    key_features: ["matching saucer", "white interior", "glossy red glaze"],
+    keywords: { English: ["espresso cup", "espresso cup and saucer", "red coffee cup", "porcelain espresso cup", "demitasse cup"],
+      Spanish: ["taza de espresso", "taza de café con plato", "taza roja", "taza de porcelana", "taza café pequeña"] },
+    needs_confirmation: ["How many millilitres does the cup hold?", "Is it safe for the dishwasher and microwave?", "Is the spoon in the photo included?"],
+    photo_tips: ["Take one photo from the side, so buyers can see the height of the cup.", "Leave the spoon out if it is not part of the set.", "Add a photo of the cup in a hand to show how small it is."]
+  },
+  answers: {},
+  results: [
+    { marketplace: "etsy", language: "English",
+      title: "Red Porcelain Espresso Cup and Saucer Set, Small Glossy Coffee Cup with White Interior, Gift for Coffee Lovers",
+      bullets: [],
+      description: "A small espresso cup for the good part of the morning.\n\nThis porcelain cup is deep, glossy red on the outside and clean white on the inside, so the color of the coffee stands out. It sits on a matching red saucer with plenty of room for a spoon or a small biscuit.\n\nThe cup has one rounded handle and a thick, smooth rim. Use it for your own espresso at home, put a few on a coffee bar, or give one to a friend who takes coffee seriously.\n\nYou will receive one new cup with its matching saucer. Several sets are available, so message me if you would like more than one.",
+      tags: ["espresso cup", "espresso cup set", "red coffee cup", "cup and saucer", "porcelain cup", "demitasse cup", "small coffee cup", "coffee lover gift", "red kitchen decor", "coffee bar decor", "glossy red cup", "barista gift", "housewarming gift"] },
+    { marketplace: "amazon", language: "English",
+      title: "Porcelain Espresso Cup and Saucer Set, Glossy Red with White Interior",
+      bullets: ["Made for espresso: a small cup sized for short, strong coffee", "Matching saucer: the red saucer leaves room for a spoon or a small biscuit",
+        "Easy to see your coffee: the white interior shows the color of the crema", "Comfortable to hold: one rounded handle and a smooth, thick rim", "Ready to give: a new cup with its saucer, for coffee drinkers and new homes"],
+      description: "Serve espresso in a cup that looks as good as the coffee. This small porcelain cup has a glossy dark red outside and a white inside that shows off the crema. The matching red saucer catches drips and leaves space for a spoon or something sweet. A single rounded handle makes the cup easy to lift, and the thick rim feels smooth to drink from. Use it every morning, set it out for guests, or build a small coffee corner around it. Each order contains one new cup and one matching saucer.",
+      tags: ["demitasse", "small coffee mug", "cafe style cup", "barista accessories", "coffee bar", "ceramic tea cup", "housewarming gift"] },
+    { marketplace: "etsy", language: "Spanish",
+      title: "Taza de espresso de porcelana roja con plato, taza de café pequeña con interior blanco, regalo para cafeteros",
+      bullets: [],
+      description: "Una taza pequeña para el mejor momento de la mañana.\n\nEsta taza de porcelana es de un rojo intenso y brillante por fuera y blanca por dentro, así que el color del café resalta desde el primer sorbo. Descansa sobre un plato rojo a juego, con espacio para la cucharilla o una galleta.\n\nTiene un asa redondeada y un borde liso y grueso. Úsala para tu espresso en casa, coloca varias en tu rincón del café o regálala a alguien que se toma el café en serio.\n\nRecibirás una taza nueva con su plato a juego. Hay varios juegos disponibles: escríbeme si quieres más de uno.",
+      tags: ["taza espresso", "taza de café", "taza roja", "taza con plato", "taza de porcelana", "taza pequeña", "juego de café", "regalo cafetero", "rincón del café", "cocina roja", "taza brillante", "regalo barista", "regalo casa nueva"] },
+    { marketplace: "amazon", language: "Spanish",
+      title: "Taza de espresso de porcelana con plato, roja brillante, interior blanco",
+      bullets: ["Pensada para espresso: tamaño pequeño para cafés cortos e intensos", "Plato a juego: deja espacio para la cucharilla o una galleta",
+        "Interior blanco: permite apreciar el color de la crema", "Cómoda de sujetar: asa redondeada y borde liso y grueso", "Lista para regalar: taza nueva con su plato, para amantes del café"],
+      description: "Sirve el espresso en una taza a la altura del café. Esta pequeña taza de porcelana es de color rojo oscuro brillante por fuera y blanca por dentro, para que se vea bien la crema. El plato rojo a juego recoge las gotas y deja sitio para la cucharilla o algo dulce. El asa redondeada hace que sea fácil de levantar y el borde grueso resulta agradable al beber. Úsala cada mañana, sácala cuando tengas invitados o monta con ella tu propio rincón del café en casa. Cada pedido incluye una taza nueva y un plato a juego.",
+      tags: ["tacita de café", "juego de café", "menaje de cocina", "accesorios barista", "estilo cafetería", "regalo cafeteros", "vajilla roja"] }]
+};

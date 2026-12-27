@@ -65,7 +65,7 @@ def test_write_request_contains_rules_and_facts(fake_claude):
     messages = fake_claude([{"listings": [GOOD_ETSY]}])
     asyncio.run(ai.write_listings(FACTS, ["etsy", "amazon"], ["English", "Spanish"], brand="Clayhouse"))
     call = messages.calls[0]
-    assert "exactly 13 tags" in call["system"] and "200 characters" in call["system"]
+    assert "exactly 13 tags" in call["system"] and "75 characters" in call["system"]
     body = call["messages"][0]["content"][0]["text"]
     assert "Clayhouse" in body and "dishwasher" in body
     assert call["output_config"]["format"]["schema"] == ai.LISTINGS_SCHEMA

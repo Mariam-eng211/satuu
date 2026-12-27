@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Satuu listing maker</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Unbounded:wght@600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1a0d10);--ink:light-dark(#241014,#fbeef0);--mute:light-dark(#6d4d54,#cfaab1);
+--red:light-dark(#b3122f,#8e0f26);--redtext:light-dark(#b3122f,#ff9aa9);--sun:#ffc629;--soft:light-dark(#fdeef0,#2b151a);--line:light-dark(#e3c6cb,#5a3239);--field:light-dark(#fff,#221115);--ok:light-dark(#0b6b52,#6fdcb8)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Golos Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul{margin:0}h1{font:600 clamp(32px,5vw,46px)/1.05 Unbounded,"Golos Text",sans-serif}
+h2{font-size:24px;line-height:1.2}h3{font-size:16px}
+header{background:var(--red);color:#fff}
+.in{max-width:1240px;margin:auto;padding-inline:max(16px,3vw)}
+header .in{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:end;padding-block:22px 18px}header p{max-width:52ch;font-size:17px}
+.orn{display:block;width:100%;height:26px;background:var(--sun);color:var(--red)}
+main{display:grid;grid-template-columns:minmax(0,1fr);gap:32px;padding-block:28px 48px}
+form{display:grid;gap:18px;align-content:start}
+label,legend{font-weight:600;padding:0}.hint{font-weight:400;color:var(--mute);font-size:14px}
+fieldset{border:0;margin:0;padding:0}
+input[type=text],textarea,select{display:block;width:100%;margin-top:6px;font:inherit;color:inherit;background:var(--field);border:1px solid var(--line);border-radius:8px;padding:10px 12px;min-height:44px;resize:vertical}
+textarea{field-sizing:content;line-height:1.5}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px;box-shadow:0 0 0 2px var(--ink)}
+button,.btn{font:600 16px/1.2 "Golos Text",system-ui,sans-serif;min-height:44px;padding:10px 16px;border-radius:8px;border:1px solid var(--line);background:var(--field);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-align:center}
+button:hover,.btn:hover{border-color:var(--redtext)}button:disabled{opacity:.55;cursor:not-allowed}
+.go{background:var(--sun);border-color:var(--sun);color:#241014;font-size:18px;min-height:54px;width:100%}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.chips label{position:relative;font-weight:500;cursor:pointer}.chips input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+.chips span{display:flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:22px;background:var(--field)}
+.chips input:checked+span{background:var(--red);border-color:var(--red);color:#fff}.chips input:focus-visible+span{outline:3px solid var(--sun);outline-offset:2px}
+#drop{display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;align-items:center;border:2px dashed var(--line);border-radius:12px;padding:12px;background:var(--soft)}
+#drop.over{border-color:var(--redtext)}#drop img{width:96px;height:96px;object-fit:cover;border-radius:8px;display:block}
+.pick{position:relative}.pick input{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer;font-size:0}.pick:focus-within{outline:3px solid var(--sun);outline-offset:2px}
+#out{display:grid;gap:36px;align-content:start}section{display:grid;gap:14px}
+.note{background:var(--soft);border-radius:10px;padding:12px 14px}.bad{color:var(--redtext);font-weight:600}
+.pics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}figure{margin:0}
+.pics .ph{aspect-ratio:1;border-radius:12px;overflow:hidden;background:#fff;display:grid;place-items:center;color:#6d4d54;border:1px solid var(--line);text-align:center;font-size:14px}
+.pics img{width:100%;height:100%;object-fit:cover;display:block}figcaption{font-size:14px;color:var(--mute);margin-top:6px}
+.bar{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr);gap:4px 12px;align-items:center}
+.bar i{display:block;height:34px;background:var(--soft);border-radius:6px;overflow:hidden}.bar b{display:flex;align-items:center;justify-content:end;height:100%;min-width:44px;padding-inline:10px;background:var(--red);color:#fff;font-style:normal;font-size:18px}
+.bar.old b{background:light-dark(#d9b9bf,#6b454c);color:var(--ink)}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:0 24px}.facts div{border-top:1px solid var(--line);padding:8px 0}.facts small{display:block;color:var(--mute);font-size:14px}
+ul{padding-left:20px}li+li{margin-top:4px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px}.tabs button{font-weight:500;gap:8px}.tabs button[aria-selected=true]{background:var(--red);border-color:var(--red);color:#fff}
+.card{border:1px solid var(--line);border-radius:14px;padding:16px;display:grid;gap:18px}
+.fh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 12px}.fh button{min-height:44px;font-size:14px;padding:6px 12px}
+.ok{color:var(--ok);font-weight:600}
+.track{position:relative;height:74px;margin:0 28px}.track::before{content:"";position:absolute;inset:36px -20px auto;height:4px;background:var(--line);border-radius:2px}
+.track .rng{position:absolute;top:30px;height:16px;background:var(--red);border-radius:8px}.track .dot{position:absolute;top:31px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--bg);border:3px solid var(--ink)}
+.track .tag{position:absolute;top:0;transform:translateX(-50%);background:var(--sun);color:#241014;font-weight:700;padding:1px 8px;border-radius:5px;white-space:nowrap}.track .end{position:absolute;top:52px;transform:translateX(-50%);font-size:14px;white-space:nowrap}
+#steps{list-style:none;padding:0;display:grid;gap:6px}
+.spin::before{content:"";display:inline-block;width:12px;height:12px;margin-right:8px;border:2px solid var(--line);border-top-color:var(--redtext);border-radius:50%;animation:s 1s linear infinite}@keyframes s{to{transform:rotate(1turn)}}
+footer{background:var(--soft);font-size:14px;color:var(--mute)}footer .in{padding-block:20px;display:grid;gap:6px}
+details summary{cursor:pointer;font-weight:600;padding-block:10px}
+@media(min-width:940px){main{grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:48px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+</style></head><body>
+<header><div class="in"><h1>Satuu</h1><p>Add one product photo. Get listings that fit each marketplace’s rules, in the languages your buyers speak.</p></div>
+<svg class="orn" aria-hidden="true"><defs><pattern id="horn" width="52" height="26" patternUnits="userSpaceOnUse"><path d="M26 26V13M26 15C26 5 12 3 11 11c0 5 7 6 7 1M26 15C26 5 40 3 41 11c0 5-7 6-7 1M0 26l6-8 6 8M40 26l6-8 6 8" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/></pattern></defs><rect width="100%" height="26" fill="url(#horn)"/></svg></header>
+<main class="in">
+<form id="form">
+  <div id="codebox" class="note" hidden><label for="code">Access code <span class="hint">from the person who sent you the link</span></label>
+    <div class="row" style="margin-top:8px;flex-wrap:nowrap"><input type="text" id="code" autocomplete="off" autocapitalize="off" maxlength="80" style="margin:0"><button type="button" id="usecode">Use code</button></div><p class="bad" id="codemsg" role="status"></p></div>
+  <div id="drop"><img id="thumb" alt="Product photo in use" src="example.jpg"><div><label for="photo">Product photo</label>
+    <p class="hint" id="photoname">Drop a photo here or choose one.</p><div class="btn pick" style="margin-top:8px">Choose photo<input type="file" id="photo" accept="image/jpeg,image/png,image/webp"></div></div></div>
+  <div><label for="notes">What should buyers know? <span class="hint">Optional, true facts only</span></label><textarea id="notes" rows="3" maxlength="3000" placeholder="Material, size, how it is made, what is included"></textarea></div>
+  <fieldset><legend>Where do you sell?</legend><div class="chips" id="markets"></div></fieldset>
+  <fieldset><legend>Listing languages <span class="hint">up to 5</span></legend><div class="chips" id="langs"></div>
+    <div class="row" style="margin-top:8px;flex-wrap:nowrap"><input type="text" id="newlang" aria-label="Another language" placeholder="Another language" maxlength="40" style="margin:0"><button type="button" id="addlang">Add</button></div></fieldset>
+  <div><label for="original">Your current listing <span class="hint">Optional, title on the first line</span></label><textarea id="original" rows="2" maxlength="4000"></textarea></div>
+  <div><label for="prices">Competitor prices <span class="hint">Optional, at least 3</span></label><input type="text" id="prices" placeholder="18, 22, 24.50"><p class="hint" id="readas"></p></div>
+  <div><label for="brand">Your own brand <span class="hint">Optional</span></label><input type="text" id="brand" maxlength="80"></div>
+  <div><button class="go" id="go" type="submit">Create my listings</button><p class="hint" id="gohint" style="margin-top:8px"></p></div>
+  <button type="button" id="reset">Start with my own product</button>
+</form>
+<div id="out">
+  <section id="work" hidden aria-live="polite"><h2>Working on your product</h2><ul id="steps"></ul><div><button type="button" id="stop">Stop</button></div></section>
+  <p class="note bad" id="error" role="alert" hidden></p>
+  <p class="note" id="exnote" hidden>This is an example with a sample photo, made-up seller notes and listings written in advance. Press “Create my listings” to have Claude write new ones, or start with your own product.</p>
+  <section id="photosec"><h2>Product photo</h2><div class="pics"><figure><div class="ph"><img id="before" alt="Your photo"></div><figcaption id="beforecap">Your photo</figcaption></figure>
+    <figure><div class="ph"><img id="after" alt="Product on a white background" hidden><span id="studiomsg" role="status"></span></div><figcaption>White background, 2000 × 2000</figcaption></figure></div>
+    <div class="row"><button type="button" id="savephoto" hidden>Download photo</button><button type="button" id="retry" hidden>Try the clean-up again</button></div>
+    <ul id="tips"></ul></section>
+  <section id="scoresec" hidden><h2>Score</h2><div id="bars"></div><details id="oldwrap"><summary>What is wrong with the current listing</summary><ul id="oldproblems"></ul></details></section>
+  <section id="factsec" hidden><h2 id="pname"></h2><div class="facts" id="facts"></div>
+    <div id="asks" class="note" style="display:grid;gap:14px"></div></section>
+  <section id="listsec" hidden><h2>Your listings</h2><div class="tabs" id="tabs" role="tablist" aria-label="Listings"></div><div class="card" id="card" role="tabpanel" tabindex="-1"></div>
+    <div class="row"><button type="button" id="csv">Download all as CSV</button><button type="button" id="json">Download all as JSON</button><span class="hint" id="dlmsg" role="status"></span></div></section>
+  <section id="pricesec" hidden><h2 id="ptitle"></h2><div class="track" id="track"></div><p id="ptext"></p></section>
+</div></main>
+<footer><div class="in"><p>Satuu writes drafts. Check each one before you publish it. Marketplace rules are as of December 2026 and can change. The check for risky words such as “best” works in English only.</p>
+<p>Your photo and notes go through this site to Claude only when you press “Create my listings”. This site does not store them. Anthropic may keep them for up to 30 days. The background is removed on your device. Your work is saved in this browser only.</p>
+<p>Example photo by Rachel Michetti (CC0). Background removal uses U²-Net and ONNX Runtime.</p></div></footer>
+<script src="rules.js"></script><script src="example.js"></script><script src="studio.js"></script><script src="backend.js"></script><script src="app.js"></script>
+</body></html>

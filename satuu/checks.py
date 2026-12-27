@@ -48,7 +48,7 @@ def check_listing(listing: dict, allowed_brands: list[str] | None = None) -> lis
         add("title", "warning", f"Title is short ({len(title)} characters); aim for {m.title_ideal[0]}-{m.title_ideal[1]}.")
     if title and title.isupper() and len(title) > 10:
         add("title", "error", "Title is in ALL CAPS.")
-    if m.key == "amazon" and re.search(r"[!$?{}^~]", title):
+    if m.key == "amazon" and re.search(r"[!$?_{}^¬¦]", title):
         add("title", "error", "Amazon titles may not contain symbols like ! $ ?")
     repeated = [w for w, c in Counter(w for w in words(title) if len(w) > 3).items() if c > 2]
     if repeated:

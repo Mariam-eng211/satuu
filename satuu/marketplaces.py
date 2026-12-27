@@ -25,10 +25,11 @@ class Marketplace:
 MARKETPLACES: dict[str, Marketplace] = {
     m.key: m for m in [
         Marketplace(
-            "amazon", "Amazon", title_max=200, title_ideal=(60, 150), bullets=5, tags=7,
+            "amazon", "Amazon", title_max=75, title_ideal=(40, 75), bullets=5, tags=7,
             tag_style="backend search terms, no brand names, no repeats from the title",
-            notes="Title: brand, product type, key feature, size or color. No ALL CAPS, no symbols "
-                  "like ! $ ?, no promotional words. 5 bullets that start with the benefit.",
+            notes="Title: brand if given, product type, key feature, size or color. No ALL CAPS, no symbols "
+                  "like ! $ ?, no promotional words, no word more than twice. Details that do not fit go "
+                  "in the bullets. 5 bullets that start with the benefit.",
         ),
         Marketplace(
             "etsy", "Etsy", title_max=140, title_ideal=(60, 140), bullets=0, tags=13, tag_max=20,
@@ -49,10 +50,10 @@ MARKETPLACES: dict[str, Marketplace] = {
                   "Include a meta description of about 155 characters as the first line of the description.",
         ),
         Marketplace(
-            "instagram", "Instagram / Facebook shop", title_max=60, title_ideal=(20, 60), bullets=0, tags=15,
+            "instagram", "Instagram / Facebook shop", title_max=60, title_ideal=(20, 60), bullets=0, tags=5,
             tag_style="hashtags starting with #", description_words=(40, 150),
             notes="Short catchy title, a friendly caption with a call to action, and relevant hashtags "
-                  "(Instagram allows up to 30).",
+                  "(Instagram allows up to 5).",
         ),
     ]
 }
