@@ -4,7 +4,6 @@
 
 **One product photo in. Ready-to-sell listings for every marketplace, in any language, out.**
 
-Try it: [live demo](LINK) · [3-minute video](LINK)
 
 Satuu ("selling" in Kyrgyz) helps small online sellers anywhere in the world. Take one photo of your product with your phone. Satuu cleans the photo, works out what the product is, writes listings for Etsy, Amazon, eBay, Shopify and Instagram in the languages your buyers speak, checks every listing against that marketplace's rules, and fixes what breaks.
 
