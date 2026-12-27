@@ -118,4 +118,4 @@ All code in this repository was written during the hackathon (December 20-27, 20
 
 - Mariam Mamatova: product, app, demo
 - Alikhan: business, pitch, video
-- (third teammate): AI and evaluation
+  -Umar: AI and evaluation
