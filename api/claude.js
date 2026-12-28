@@ -63,11 +63,13 @@ function build(b) {
 let client;
 async function ask(job, signal) {
   client ||= new Anthropic({ apiKey: env("ANTHROPIC_API_KEY"), timeout: 270_000 });
+  const model = env("CLAUDE_MODEL") || "claude-opus-5-6";
+  // A declined request is retried on a fallback model. Haiku models have no server-side fallback.
+  const fallback = /haiku/.test(model) ? {} : { betas: ["server-side-fallback-2026-07-01"], fallbacks: "default" };
   const r = await client.beta.messages.create({
-    model: env("CLAUDE_MODEL") || "claude-opus-5-6", max_tokens: 16000, system: job.system,
+    model, max_tokens: 16000, system: job.system,
     messages: [{ role: "user", content: job.content }],
-    output_config: { effort: "medium", format: { type: "json_schema", schema: job.schema } },
-    betas: ["server-side-fallback-2026-07-01"], fallbacks: "default" // a declined request is retried on a fallback model
+    output_config: { effort: "medium", format: { type: "json_schema", schema: job.schema } }, ...fallback
   }, { signal });
   if (r.stop_reason === "refusal") throw fail("refused");
   if (r.stop_reason !== "end_turn") throw fail("invalid_json");

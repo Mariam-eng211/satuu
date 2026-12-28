@@ -106,3 +106,8 @@ def test_key_whitespace_and_quotes_are_removed(monkeypatch):
     monkeypatch.setattr(ai, "_client", None)
     assert ai.client().api_key == "sk-test-123"
     monkeypatch.setattr(ai, "_client", None)
+
+
+def test_no_fallbacks_sent_for_haiku():
+    assert ai.fallback_args("claude-haiku-5-5") == {}
+    assert ai.fallback_args("claude-opus-5-6")["fallbacks"] == "default"

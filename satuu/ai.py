@@ -152,6 +152,14 @@ async def _ask(system: str, content: list, schema: dict) -> dict:
         raise AIError(_friendly(e)) from e
 
 
+def fallback_args(model: str) -> dict:
+    """Server-side fallbacks: if Claude declines a request, the API retries it on a fallback model
+    in the same call. Haiku models have no server-side fallback, so nothing is sent for them."""
+    if "haiku" in model:
+        return {}
+    return {"betas": ["server-side-fallback-2026-07-01"], "fallbacks": "default"}
+
+
 async def _call(system: str, content: list, schema: dict) -> dict:
     response = await client().beta.messages.create(
         model=MODEL,
@@ -159,9 +167,7 @@ async def _call(system: str, content: list, schema: dict) -> dict:
         system=system,
         messages=[{"role": "user", "content": content}],
         output_config={"effort": EFFORT, "format": {"type": "json_schema", "schema": schema}},
-        # If Claude declines a request, the API retries it on a fallback model in the same call.
-        betas=["server-side-fallback-2026-07-01"],
-        fallbacks="default",
+        **fallback_args(MODEL),
     )
     if response.stop_reason != "end_turn":  # refusal, max_tokens, schema_enforcement_failed
         raise AIError(f"Claude gave no usable answer ({response.stop_reason}). Please try again.")

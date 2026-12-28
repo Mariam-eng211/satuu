@@ -95,7 +95,7 @@ npm test
 pytest -q
 ```
 
-`npm test` runs the server checks (access code, request validation, limits, error messages, request shape) against a stand-in for Claude, at no cost. `pytest` runs 19 tests for the Python version. Both run on GitHub Actions on every push.
+`npm test` runs the server checks (access code, request validation, limits, error messages, request shape) against a stand-in for Claude, at no cost. `pytest` runs 20 tests for the Python version. Both run on GitHub Actions on every push.
 
 ## Python version and benchmark
 
